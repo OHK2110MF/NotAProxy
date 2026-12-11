@@ -20,10 +20,10 @@ final class ProxyController: ObservableObject {
     init(store: ProxySettingsStore = ProxySettingsStore()) {
         self.store = store
         let result = store.load()
-        settings = result.settings
-        if case let .failed(_, message) = result { loadMessage = message }
+        _settings = Published(initialValue: result.settings)
         runtime = ProxyRuntime(settings: result.settings)
         server = LocalProxyServer(runtime: runtime)
+        if case let .failed(_, message) = result { loadMessage = message }
         startEngine()
     }
 

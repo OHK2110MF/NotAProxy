@@ -10,7 +10,7 @@ struct BrowserWindow: View {
             TabStrip()
             Divider()
             if let tab = browser.selectedTab {
-                Toolbar(tab: tab)
+                BrowserToolbar(tab: tab)
                 ProgressLine(tab: tab)
                 Divider()
                 if let message = browser.proxy.engineError ?? browser.proxy.loadMessage {
@@ -48,7 +48,7 @@ struct TabStrip: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 4) {
                     ForEach(browser.tabs) { tab in
-                        TabItem(tab: tab, isSelected: tab.id == browser.selectedTab?.id)
+                        TabChip(tab: tab, isSelected: tab.id == browser.selectedTab?.id)
                     }
                 }
                 .padding(.horizontal, 6)
@@ -67,7 +67,7 @@ struct TabStrip: View {
     }
 }
 
-struct TabItem: View {
+struct TabChip: View {
     @EnvironmentObject private var browser: BrowserModel
     @ObservedObject var tab: BrowserTab
     let isSelected: Bool
@@ -101,7 +101,7 @@ struct TabItem: View {
     }
 }
 
-struct Toolbar: View {
+struct BrowserToolbar: View {
     @EnvironmentObject private var browser: BrowserModel
     @ObservedObject var tab: BrowserTab
     @FocusState private var addressFocused: Bool

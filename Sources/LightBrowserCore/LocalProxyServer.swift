@@ -23,7 +23,7 @@ public final class ProxyRuntime: @unchecked Sendable {
 
 /// Opens outbound TCP streams either directly or through an upstream SOCKS5 / HTTP CONNECT proxy.
 public enum UpstreamConnector {
-    public static var connectTimeout: TimeInterval = 20
+    public static let connectTimeout: TimeInterval = 20
 
     /// On success the returned reader's connection is a raw byte stream to `target`.
     /// Bytes the proxy sent after its handshake reply stay buffered in the reader.
