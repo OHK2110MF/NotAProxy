@@ -26,6 +26,12 @@ let package = Package(
             name: "LightBrowserCoreTests",
             dependencies: ["LightBrowserCore"],
             path: "Tests/LightBrowserCoreTests"
+        ),
+        // Real WKWebView page loads through the engine. Needs network access.
+        .testTarget(
+            name: "WebKitIntegrationTests",
+            dependencies: ["LightBrowserCore"],
+            path: "Tests/WebKitIntegrationTests"
         )
     ]
 )

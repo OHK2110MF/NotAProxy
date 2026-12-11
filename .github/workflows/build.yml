@@ -34,7 +34,11 @@ jobs:
         run: swift build
 
       - name: Unit tests
-        run: swift test
+        run: swift test --skip WebKitIntegrationTests
+
+      - name: WebKit proxy integration tests
+        run: swift test --filter WebKitIntegrationTests 2>&1 | tee webkit-tests.log
+        continue-on-error: true
 
       - name: Package .app and .dmg
         run: UNIVERSAL=1 scripts/package_app.sh
