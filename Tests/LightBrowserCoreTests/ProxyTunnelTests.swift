@@ -121,7 +121,7 @@ final class ProxyTunnelTests: XCTestCase {
     }
 
     func testDirectConnectTunnel() async throws {
-        let echoPort = try await startServer(FakeServer.echo)
+        let echoPort = try await startServer { reader in try await FakeServer.echo(reader) }
         let proxyPort = try await startProxy(ProxySettings(mode: .direct))
 
         let (client, head) = try await openTunnel(proxyPort: proxyPort, target: "127.0.0.1:\(echoPort)")
@@ -233,7 +233,7 @@ final class ProxyTunnelTests: XCTestCase {
     }
 
     func testAutoRouteSendsUnmatchedHostsDirect() async throws {
-        let echoPort = try await startServer(FakeServer.echo)
+        let echoPort = try await startServer { reader in try await FakeServer.echo(reader) }
         // Upstream that must never be used: it closes immediately.
         let upstreamPort = try await startServer { reader in reader.connection.cancel() }
         let proxyPort = try await startProxy(ProxySettings(
